@@ -1,0 +1,172 @@
+:root{
+    --bg:#0b1020;
+    --panel:#11162a;
+    --panel-2:#0e1426;
+    --text:#e8ebf6;
+    --muted:#a7b0c8;
+    --primary:#4a6cff;
+    --primary-2:#3f5ae0;
+    --danger:#ff5468;
+    --success:#35c28d;
+    --border:rgba(255,255,255,0.08);
+    --code:#0a0f1e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  
+  *{ box-sizing: border-box; }
+  html,body,#root{ height:100%; }
+  body{
+    margin:0;
+    background: radial-gradient(1200px 800px at 20% -10%, #1a2250 0%, transparent 60%),
+                radial-gradient(1000px 700px at 100% 0%, #2a345f 0%, transparent 60%),
+                var(--bg);
+    color:var(--text);
+    font: 15px/1.55 Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  }
+  
+  .container{
+    max-width: 1000px;
+    padding: 32px 20px 64px;
+    margin: 0 auto;
+  }
+  
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo{
+    width:36px; height:36px; border-radius:8px;
+    background: linear-gradient(135deg, #4a6cff, #35c28d);
+    box-shadow: 0 8px 24px rgba(74,108,255,0.35);
+  }
+  .title{
+    font-size:20px; font-weight:700; letter-spacing:.2px;
+  }
+  .sub{
+    color:var(--muted);
+    margin-top:4px;
+  }
+  
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:16px;
+  }
+  
+  .card{
+    background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  
+  .card-body{ padding:18px; }
+  .card-title{ font-weight:600; margin:0 0 8px; }
+  .card-help{ color:var(--muted); margin:0 0 14px; }
+  
+  .row{ display:grid; grid-template-columns: 1fr; gap:12px; }
+  
+  .input, .select, .textarea{
+    width:100%;
+    background:#0c1226;
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:12px;
+    padding:12px 14px;
+    outline:none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .input:focus, .select:focus, .textarea:focus{
+    border-color: rgba(74,108,255,0.7);
+    box-shadow: 0 0 0 3px rgba(74,108,255,0.15);
+  }
+  .textarea{
+    min-height:140px;
+    resize: vertical;
+  }
+  
+  .controls{
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  
+  .btn{
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary-2) 100%);
+    color:white; padding:10px 14px; border-radius:12px;
+    font-weight:600; cursor:pointer; transition: transform .05s ease, opacity .2s;
+  }
+  .btn:disabled{ opacity:.6; cursor:not-allowed; }
+  .btn:active{ transform: translateY(1px); }
+  
+  .btn-secondary{
+    background: #0c1226;
+    color: var(--text);
+  }
+  .btn-ghost{
+    background: transparent;
+    color: var(--muted);
+  }
+  
+  .meta{
+    margin-left:auto; color:var(--muted); font-size:13px;
+  }
+  
+  .alert{
+    margin-top:12px;
+    background: rgba(255,84,104,0.08);
+    border:1px solid rgba(255,84,104,0.28);
+    color:#ffc4cc;
+    padding:10px 12px;
+    border-radius:12px;
+  }
+  
+  .result{
+    position:relative;
+  }
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 12px 0;
+  }
+  .toolbar .actions{ display:flex; gap:8px; }
+  
+  .code{
+    margin:12px;
+    background: var(--code);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+    overflow:auto;
+    font-family: var(--mono);
+    font-size:13px;
+    line-height:1.6;
+    white-space:pre;
+  }
+  
+  .kbd{
+    border:1px solid var(--border);
+    padding:2px 6px; border-radius:6px; font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+  
+  .footer{
+    margin-top:18px; color:var(--muted); font-size:13px;
+  }
+  
+  .spinner{
+    width:16px; height:16px; border-radius:50%;
+    border:2px solid rgba(255,255,255,0.3);
+    border-top-color:white; animation:spin .9s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  
+  @media (min-width: 860px){
+    .grid{ grid-template-columns: 1.1fr .9fr; }
+  }
+  
